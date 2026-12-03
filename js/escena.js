@@ -9,7 +9,8 @@ window.V = window.V || {};
     { c: '#e0457b', src: 'farol4.mp4', p: .85 },
     { c: '#2f86d6', src: 'farol5.mp4', p: 1.5 },
     { c: '#7b4bd6', src: 'farol6.mp4', p: .9 },
-    { c: '#f26b2e', src: 'farol7.mp4', p: 1.1 }
+    { c: '#f26b2e', src: 'farol7.mp4', p: 1.1 },
+    { c: '#129c9c', src: 'farol8.mp4', p: 1.0 }
   ];
   const N = cats.length;
   const $ = id => document.getElementById(id);

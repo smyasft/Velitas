@@ -36,3 +36,6 @@ Regalo navideño del día de las velitas: una portada con un gato dentro de una 
 - 7 faroles: el gato de la portada y los dos de la ruleta ya no salen en las velas.
 - Videos rehechos desde los originales: sin franjas negras y centrados.
 - Ruleta: ya se ven las fotos mientras baraja; quitado el "Gato X de 10".
+
+## v8
+- Nuevo farol al final: el gato gris que juzga (8 faroles en total).
