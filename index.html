@@ -94,14 +94,15 @@ footer{position:relative;background:var(--walk);padding:0 max(5vw,16px) 28px;tex
 /* fósforo en la mano */
 #match{position:fixed;left:0;top:0;width:0;height:0;z-index:15;pointer-events:none;transform-origin:0 0;--b:0}
 #match[hidden]{display:none}
-#match .stick{position:absolute;left:-4px;top:6px;width:8px;height:calc(92px * (1 - var(--b) * .7));border-radius:2px;
+#match .stick{position:absolute;left:-4px;top:6px;width:8px;height:92px;border-radius:2px;
   background:linear-gradient(90deg,#c9975a,#efc68a 45%,#b98447)}
 #match .head{position:absolute;left:-7px;top:-8px;width:14px;height:18px;border-radius:50% 50% 45% 45%;background:#c8202f;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
 #match.lit .head,#match.out .head{background:#2a1714}
 #match .fire{position:absolute;left:-13px;top:-48px;width:26px;height:46px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;opacity:0;transform-origin:50% 100%;
   background:radial-gradient(ellipse at 50% 78%,#fffbe0 0 18%,#ffd15c 38%,#ff8a3d 62%,rgba(255,80,40,0) 72%);transform:scale(.2);transition:transform .25s,opacity .25s}
-#match.lit .fire{opacity:1;transform:scale(1);animation:mflick .5s ease-in-out infinite alternate}
-#match.low .fire{animation:mflick .18s ease-in-out infinite alternate;scale:.7}
+/* lo que se consume es la llama: se va achicando mientras el palo queda igual */
+#match.lit .fire{opacity:1;transform:scale(1);scale:calc(1 - var(--b) * .72);animation:mflick .5s ease-in-out infinite alternate}
+#match.low .fire{animation:mflick .18s ease-in-out infinite alternate;filter:saturate(.7) brightness(.9)}
 #match .smoke{position:absolute;left:-6px;top:-30px;width:12px;height:30px;border-radius:50%;background:rgba(220,210,230,.5);filter:blur(4px);opacity:0}
 #match.out .smoke{animation:smoke 1s ease-out}
 #match.gone{opacity:0;transition:opacity .35s}

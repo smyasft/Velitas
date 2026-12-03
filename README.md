@@ -39,3 +39,6 @@ Regalo navideño del día de las velitas: una portada con un gato dentro de una 
 
 ## v8
 - Nuevo farol al final: el gato gris que juzga (8 faroles en total).
+
+## v9
+- El fósforo ya no se acorta: lo que se consume es la llama, que se va achicando hasta apagarse.
