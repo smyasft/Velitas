@@ -25,7 +25,7 @@ window.V = window.V || {};
   const ignite = () => {
     V.matchLit = true; life = LIFE; V.matchesUsed++;
     m.classList.add('lit'); V.strike(); sparks(x, y);
-    V.toast('Ya prendió. Llévalo a un farol antes de que se consuma.');
+    V.toast('Ya prendió. Dale clic a un farol antes de que se consuma.');
     lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(burn);
   };
   const sparks = (sx, sy) => {
@@ -92,7 +92,8 @@ window.V = window.V || {};
         if (now - lastScratch > 90) { V.scratch(); lastScratch = now; box.classList.remove('rub'); void box.offsetWidth; box.classList.add('rub'); }
         if (rub > 70) ignite();
       }
-    } else { tryLight(x, y); if (touch) tryLight(e.clientX, e.clientY); }
+    }
+    // con el fósforo prendido solo se prende un farol al darle clic, no al pasar por encima
   }, { passive: true });
 
   // Mientras lo cargas en el celular, la pantalla no hace scroll

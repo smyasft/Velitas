@@ -37,15 +37,15 @@ header{position:relative;padding:clamp(56px,9vh,84px) max(5vw,16px) 8px;text-ali
 h1{font:400 clamp(32px,6vw,56px)/1.05 Caprasimo,Georgia,serif;margin:0 auto 12px;max-width:16ch;text-wrap:balance}
 .lede{margin:0 auto;max-width:38ch;color:var(--soft);font-size:17px}
 .street{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
-.row{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;--gap:clamp(6px,1.4vw,20px);--cols:10;gap:4px var(--gap);
+.row{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;--gap:clamp(8px,2vw,28px);--cols:7;gap:4px var(--gap);
   max-width:1320px;width:100%;margin:0 auto;padding:clamp(24px,6vh,64px) max(4vw,12px) 0}
 .walk{position:relative;z-index:1;height:clamp(150px,22vh,190px);margin-top:-26px;background-color:var(--walk);
   background-image:linear-gradient(var(--curb) 0 10px,transparent 10px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.18) 118px 121px)}
 .farol{all:unset;flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;
   -webkit-tap-highlight-color:transparent;border-radius:18px;padding:4px 0}
 .farol:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
-.farol svg{width:100%;max-width:170px;height:auto;overflow:visible;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.farol:hover svg{transform:translateY(-4px) rotate(-2deg)}
+.farol>svg{width:100%;max-width:170px;height:auto;overflow:visible;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.farol:hover>svg{transform:translateY(-4px) rotate(-2deg)}
 .name{font-weight:800;font-size:13px;line-height:1.2;text-align:center;color:var(--soft);min-height:2.4em;position:relative;z-index:3}
 .halo{position:absolute;left:50%;top:48%;width:220%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,190,80,.45),rgba(255,140,60,.12) 55%,transparent);opacity:0;transition:opacity .6s}
@@ -60,14 +60,25 @@ h1{font:400 clamp(32px,6vw,56px)/1.05 Caprasimo,Georgia,serif;margin:0 auto 12px
 .on .eye{fill:#ffe07a}
 .on .glow{opacity:1}
 .on .flame{transform:scale(1);animation:flick 1.6s ease-in-out infinite .35s}
+/* la vela se derrite en 5 s y queda como velita bajita prendida */
+.wax{transform-box:fill-box;transform-origin:50% 100%}
+.drip,.puddle{opacity:0}
+.on .wax{animation:melt 5s linear forwards}
+.on .ctop{animation:sink 5s linear forwards}
+.on .drip{animation:drip 5s linear forwards}
+.on .puddle{animation:puddle 5s linear forwards}
+@keyframes melt{to{transform:scaleY(.32)}}
+@keyframes sink{to{transform:translateY(16.3px)}}
+@keyframes drip{0%,15%{opacity:0;transform:translateY(0)}25%{opacity:1}100%{opacity:1;transform:translateY(12px) scaleY(.6)}}
+@keyframes puddle{0%,40%{opacity:0}100%{opacity:1}}
 .on .name{color:var(--ink)}
-.nope svg{animation:nope .45s}
-.sing svg{animation:sing .6s cubic-bezier(.3,1.6,.5,1)}
+.nope>svg{animation:nope .45s}
+.sing>svg{animation:sing .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.92,1.08) rotate(-3deg)}60%{transform:scale(1.05,.95) rotate(2deg)}}
 @keyframes nope{20%{transform:translateX(-7px) rotate(-4deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
 @keyframes sing{40%{transform:translateY(-18px) scale(1.04,.96)}}
 /* caja de fósforos */
-.box{all:unset;position:absolute;z-index:4;left:max(4vw,14px);bottom:16px;width:clamp(96px,10vw,124px);cursor:grab;
+.box{all:unset;position:absolute;z-index:4;left:max(4vw,14px);top:46px;width:clamp(96px,10vw,124px);cursor:grab;
   touch-action:none;border-radius:8px;transform:rotate(-6deg)}
 .box:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
 .box svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
@@ -116,8 +127,9 @@ body.modal #match{visibility:hidden}
 .pop.open .card{transform:none}
 .card::before,.card::after{content:"";position:absolute;top:-26px;width:0;height:0;border:22px solid transparent;border-bottom:30px solid #fff6e5;border-top:0}
 .card::before{left:34px;rotate:-12deg}.card::after{right:34px;rotate:12deg}
-.card video{display:block;width:100%;max-height:68vh;border-radius:16px;background:#000;object-fit:contain}
+.card video{display:block;width:min(84vw,62vh,520px);aspect-ratio:1;margin:0 auto;border-radius:16px;background:#0b2820;object-fit:cover}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:0 4px}
+#pop .bar{justify-content:center}
 .bar b{font:400 22px/1.1 Caprasimo,serif}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff6e5;font-weight:800;cursor:pointer}
 .btn:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
@@ -174,8 +186,11 @@ body.modal #match{visibility:hidden}
 #spinBtn:hover{transform:rotate(-8deg) scale(1.08)}
 #spinBtn:focus-visible{outline:3px solid #fff;outline-offset:8px}
 body.landing #spinBtn,body.modal #spinBtn{display:none}
-.slot{position:relative;width:min(84vw,60vh,460px);aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0b2820}
+.slot{position:relative;margin:0 auto;width:min(84vw,60vh,460px);aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0b2820}
 .slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot [hidden]{display:none}
+#ruleta .card{width:min(92vw,500px)}
+#ruleta .bar{justify-content:center;text-align:center}
 .slot img.bump{animation:bump .12s}
 .slot.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .5s forwards;pointer-events:none}
 @keyframes bump{from{transform:scale(1.06)}}
@@ -232,7 +247,7 @@ body.landing{overflow:hidden}
 #enter:active{transform:scale(.97)}
 #enter:focus-visible{outline:3px solid #fff;outline-offset:6px}
 @keyframes swing{0%,100%{rotate:-3deg}50%{rotate:3deg}}
-@media(max-width:1000px){.row{--cols:5}}
+@media(max-width:1000px){.row{--cols:4}}
 @media(max-width:600px){
   .row{--cols:3;padding-top:20px}
   .walk{margin-top:-22px}
@@ -240,7 +255,7 @@ body.landing{overflow:hidden}
   .tree-m{display:block;left:12px;bottom:10px;width:84px}
   footer{padding-bottom:96px}
   #spinBtn{width:54px;height:54px}
-  .box{left:50%;bottom:14px;translate:-50% 0;transform:rotate(-4deg)}
+  .box{left:50%;top:auto;bottom:14px;translate:-50% 0;transform:rotate(-4deg)}
   .boxtag{display:none}
   .walk{height:150px}
   .card::before,.card::after{display:none}
@@ -262,7 +277,7 @@ body.landing{overflow:hidden}
   <div class="lwrap">
     <div class="hang">
       <span class="cap"></span>
-      <button id="bauble" aria-label="Ponerle sonido al gato"><video id="lvid" src="gato9.mp4" autoplay muted loop playsinline preload="auto"></video></button>
+      <button id="bauble" aria-label="Ponerle sonido al gato"><video id="lvid" src="portada.mp4" autoplay muted loop playsinline preload="auto"></video></button>
     </div>
     <span id="bhint">Toca la esfera para oírlo</span>
     <h1 id="landT">Feliz navidad</h1>
@@ -337,10 +352,10 @@ body.landing{overflow:hidden}
   </div>
 </div>
 
-<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popName">
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Video del gato">
   <div class="card">
     <video id="vid" playsinline preload="auto"></video>
-    <div class="bar"><b id="popName">Gato</b><button class="btn" id="close">Seguir prendiendo</button></div>
+    <div class="bar"><button class="btn" id="close">Seguir prendiendo</button></div>
   </div>
 </div>
 

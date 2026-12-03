@@ -7,8 +7,8 @@ window.V = window.V || {};
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FOTOS = ['img/ruleta1.jpg', 'img/ruleta2.jpg', 'img/ruleta3.jpg'];
   const PREMIOS = [
-    { src: 'gato8.mp4', prob: .6, msg: '¡Te salió el gato que se ríe!' },
-    { src: 'gato6.mp4', prob: .4, msg: '¡Te tocó el 40 %! Suerte rara.' }
+    { src: 'ruleta-risa.mp4', prob: .6, msg: '¡Te salió el gato que se ríe!' },
+    { src: 'ruleta-otro.mp4', prob: .4, msg: '¡Te tocó el 40 %! Suerte rara.' }
   ];
   FOTOS.forEach(f => { const i = new Image(); i.src = f; }); // precarga para que no parpadee
   let timer = 0, spinning = false, lastFocus = null;

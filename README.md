@@ -29,3 +29,10 @@ Regalo navideño del día de las velitas: una portada con un gato dentro de una 
 ## v6
 - Sin nombre: los títulos son generales para mandarlo a cualquiera.
 - Control de volumen general en la esquina (baja videos y sonidos a la vez), con aviso pequeño al entrar. Recuerda el volumen elegido.
+
+## v7
+- Los faroles solo se prenden dándoles clic con el fósforo prendido (pasar por encima ya no cuenta).
+- La vela de cada farol se derrite en 5 segundos y queda como velita bajita prendida.
+- 7 faroles: el gato de la portada y los dos de la ruleta ya no salen en las velas.
+- Videos rehechos desde los originales: sin franjas negras y centrados.
+- Ruleta: ya se ven las fotos mientras baraja; quitado el "Gato X de 10".

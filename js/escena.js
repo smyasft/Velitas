@@ -3,16 +3,13 @@ window.V = window.V || {};
 (() => {
   // Para cambiar colores o videos, edita esta lista. La página se adapta a cualquier cantidad de gatos.
   const cats = [
-    { c: '#e23d4a', src: 'gato1.mp4', p: 1.4 },
-    { c: '#1e9e6a', src: 'gato2.mp4', p: 1.25 },
-    { c: '#f2b01e', src: 'gato3.mp4', p: .75 },
-    { c: '#e0457b', src: 'gato4.mp4', p: .85 },
-    { c: '#2f86d6', src: 'gato5.mp4', p: 1.5 },
-    { c: '#f26b2e', src: 'gato6.mp4', p: 1.0 },
-    { c: '#7b4bd6', src: 'gato7.mp4', p: .9 },
-    { c: '#129c9c', src: 'gato8.mp4', p: 1.15 },
-    { c: '#7cb342', src: 'gato9.mp4', p: .8 },
-    { c: '#c2185b', src: 'gato10.mp4', p: 1.1 }
+    { c: '#e23d4a', src: 'farol1.mp4', p: 1.4 },
+    { c: '#1e9e6a', src: 'farol2.mp4', p: 1.25 },
+    { c: '#f2b01e', src: 'farol3.mp4', p: .75 },
+    { c: '#e0457b', src: 'farol4.mp4', p: .85 },
+    { c: '#2f86d6', src: 'farol5.mp4', p: 1.5 },
+    { c: '#7b4bd6', src: 'farol6.mp4', p: .9 },
+    { c: '#f26b2e', src: 'farol7.mp4', p: 1.1 }
   ];
   const N = cats.length;
   const $ = id => document.getElementById(id);
@@ -39,9 +36,11 @@ window.V = window.V || {};
  <path d="M46 80h8l-4 5z" fill="#241024"/>
  <path d="M8 80l22 3M8 88l22-1M92 80l-22 3M92 88l-22-1" stroke="#241024" stroke-width="1.6" stroke-linecap="round"/>
  <rect x="34" y="96" width="32" height="46" rx="12" fill="#241024"/>
- <rect x="43" y="116" width="14" height="24" rx="3" fill="#fff3dc"/>
- <path d="M50 116v-4" stroke="#241024" stroke-width="1.5"/>
- <path class="flame" d="M50 98c5 6 6 10 3 13a4.5 4.5 0 0 1-6 0c-3-3-2-7 3-13z" fill="#ffd15c" stroke="#ff8a3d" stroke-width="1.2"/>
+ <rect class="wax" x="43" y="116" width="14" height="24" rx="3" fill="#fff3dc"/>
+ <path class="drip" d="M45 118v6a1.6 1.6 0 0 0 3.2 0v-6z" fill="#fff8ea"/>
+ <g class="ctop"><path d="M50 116v-4" stroke="#241024" stroke-width="1.5"/>
+ <path class="flame" d="M50 98c5 6 6 10 3 13a4.5 4.5 0 0 1-6 0c-3-3-2-7 3-13z" fill="#ffd15c" stroke="#ff8a3d" stroke-width="1.2"/></g>
+ <ellipse cx="50" cy="140" rx="9" ry="2.4" fill="#fff3dc" class="puddle"/>
 </svg>`;
 
   row.innerHTML = cats.map((k, i) => `<button class="farol" data-i="${i}" aria-label="Prender farol ${i + 1}"><span class="halo"></span>${farol(k.c, i)}<span class="plank"></span><span class="deco"><svg class="swag" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 2 Q60 30 122 2" fill="none" stroke="#174f2f" stroke-width="10" stroke-linecap="round"/><path d="M-2 2 Q60 30 122 2" fill="none" stroke="#2f8a4e" stroke-width="6" stroke-dasharray="2 4"/><path d="M-2 4 Q60 26 122 4" fill="none" stroke="#56b46d" stroke-width="2" stroke-dasharray="1 6"/></svg><span class="orn ${i % 2 ? 'gold' : ''}"></span></span></button>`).join('');
@@ -112,7 +111,6 @@ window.V = window.V || {};
   const openCat = i => {
     lastFocus = document.activeElement; V.modalOpen = true;
     vid.src = cats[i].src; vid.muted = false;
-    $('popName').textContent = 'Gato ' + (i + 1) + ' de ' + N;
     $('close').textContent = lit.size === N ? 'Ver el final' : 'Seguir prendiendo';
     pop.classList.add('open'); document.body.classList.add('modal');
     vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
