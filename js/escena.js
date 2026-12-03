@@ -30,7 +30,6 @@ window.V = window.V || {};
   <rect x="14" y="26" width="72" height="128" rx="18" fill="${c}"/>
   <path d="M30 30v120M50 28v124M70 30v120" stroke="rgba(0,0,0,.13)" stroke-width="2"/>
   <rect x="14" y="26" width="72" height="128" rx="18" fill="url(#g${i})" class="glow"/>
-  <rect x="14" y="26" width="10" height="128" rx="5" fill="rgba(255,255,255,.18)"/>
  </g>
  <g class="lids"><ellipse class="eye" cx="37" cy="66" rx="8" ry="10"/><ellipse class="eye" cx="63" cy="66" rx="8" ry="10"/>
  <g class="pupils"><ellipse cx="37" cy="66" rx="2.2" ry="7" fill="#241024"/><ellipse cx="63" cy="66" rx="2.2" ry="7" fill="#241024"/></g></g>

@@ -40,7 +40,7 @@ window.V = window.V || {};
 
   const burn = t => {
     const dt = Math.min(.1, (t - lastT) / 1000); lastT = t;
-    if (!V.modalOpen && V.holding && V.matchLit) {
+    if (V.holding && V.matchLit) { // se consume también mientras ves el video
       life -= dt; m.style.setProperty('--b', (1 - life / LIFE).toFixed(3));
       if (life < 4) m.classList.add('low');
       if (life <= 0) { goOut(); return; }

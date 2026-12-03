@@ -216,6 +216,12 @@ body.landing #spinBtn,body.modal #spinBtn{display:none}
 .voltip.show{opacity:1;translate:0 0;pointer-events:auto}
 #volTipX{all:unset;cursor:pointer;position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#0b2820}
 #volTipX:focus-visible{outline:2px solid var(--red)}
+/* gatitos que saltan entre los faroles */
+#cats{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible}
+.kitty{position:absolute;left:0;top:0;width:58px;height:40px;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.kitty svg{display:block}
+.kitty .tail{transform-origin:12px 24px;animation:tail .7s ease-in-out infinite alternate}
+@keyframes tail{from{rotate:-10deg}to{rotate:14deg}}
 /* portada */
 body.landing{overflow:hidden}
 #landing{position:fixed;inset:0;z-index:40;overflow:hidden;display:grid;place-items:center;padding:72px 20px 28px;
@@ -307,6 +313,7 @@ body.landing{overflow:hidden}
   </header>
   <div class="street">
     <div class="row" id="row"></div>
+    <div id="cats" aria-hidden="true"></div>
     <div class="walk" aria-hidden="false">
       <div class="tree tree-m" aria-hidden="true"></div>
       <button class="box" id="box" aria-label="Caja de fósforos">
@@ -379,6 +386,7 @@ body.landing{overflow:hidden}
 <script src="js/escena.js"></script>
 <script src="js/landing.js"></script>
 <script src="js/ruleta.js"></script>
+<script src="js/gatitos.js"></script>
 <script src="js/fosforo.js"></script>
 </body>
 </html>

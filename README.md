@@ -42,3 +42,8 @@ Regalo navideño del día de las velitas: una portada con un gato dentro de una 
 
 ## v9
 - El fósforo ya no se acorta: lo que se consume es la llama, que se va achicando hasta apagarse.
+
+## v10
+- Quitada la línea blanca del borde de los faroles.
+- Gatitos de colores que aparecen cada tanto y cruzan saltando de farol en farol (a veces maúllan).
+- El fósforo se sigue consumiendo mientras ves el video.
