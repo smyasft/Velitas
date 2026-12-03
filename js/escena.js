@@ -1,14 +1,20 @@
 // La escena: faroles-gato, ojos que siguen la llama, videos, el gato saboteador, la luna y el final.
 window.V = window.V || {};
 (() => {
+  // Para cambiar nombres o colores, edita esta lista. La página se adapta a cualquier cantidad de gatos.
   const cats = [
-    { n: 'El que te juzga', c: '#e23d4a', src: 'gato1.mp4', p: 1.0 },
-    { n: 'Bebé dramático', c: '#1e9e6a', src: 'gato2.mp4', p: 1.4 },
-    { n: 'El que se acerca mucho', c: '#f2b01e', src: 'gato3.mp4', p: .85 },
-    { n: 'Blep', c: '#e0457b', src: 'gato4.mp4', p: 1.25 },
-    { n: 'El vigilante', c: '#2f86d6', src: 'gato5.mp4', p: .75 },
-    { n: 'El maestro de obra', c: '#f26b2e', src: 'gato6.mp4', p: .95 }
+    { n: 'Bebé dramático', c: '#e23d4a', src: 'gato1.mp4', p: 1.4 },
+    { n: 'Blep', c: '#1e9e6a', src: 'gato2.mp4', p: 1.25 },
+    { n: 'El vigilante', c: '#f2b01e', src: 'gato3.mp4', p: .75 },
+    { n: 'El que se acerca mucho', c: '#e0457b', src: 'gato4.mp4', p: .85 },
+    { n: 'La princesa', c: '#2f86d6', src: 'gato5.mp4', p: 1.5 },
+    { n: 'El del Nokia', c: '#f26b2e', src: 'gato6.mp4', p: 1.0 },
+    { n: 'El que no comparte', c: '#7b4bd6', src: 'gato7.mp4', p: .9 },
+    { n: 'El gritón', c: '#129c9c', src: 'gato8.mp4', p: 1.15 },
+    { n: 'El sospechoso', c: '#7cb342', src: 'gato9.mp4', p: .8 },
+    { n: 'El bailarín', c: '#c2185b', src: 'gato10.mp4', p: 1.1 }
   ];
+  const N = cats.length;
   const $ = id => document.getElementById(id);
   const row = $('row'), dots = $('dots'), pop = $('pop'), vid = $('vid'), fin = $('fin'), tree = $('tree');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,9 +70,9 @@ window.V = window.V || {};
   V.toast = msg => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800); };
 
   const update = () => {
-    const n = lit.size; $('cnt').textContent = n + ' de 6 prendidas';
+    const n = lit.size; $('cnt').textContent = n + ' de ' + N + ' prendidas';
     [...dots.children].forEach((d, i) => d.classList.toggle('lit', lit.has(i)));
-    $('hint').textContent = n === 0 ? 'Saca un fósforo de la caja, ráspalo y acércalo a un farol.' : n < 6 ? 'Te faltan ' + (6 - n) + '. Los gatos esperan.' : 'Todas prendidas.';
+    $('hint').textContent = n === 0 ? 'Saca un fósforo de la caja, ráspalo y acércalo a un farol.' : n < N ? (N - n === 1 ? 'Te falta 1. ¡La última!' : 'Te faltan ' + (N - n) + '. Los gatos esperan.') : 'Todas prendidas.';
   };
 
   // Ojos que siguen la llama (o el puntero)
@@ -86,7 +92,7 @@ window.V = window.V || {};
   // Parpadeo aleatorio
   setInterval(() => {
     if (reduce) return;
-    const f = faroles[Math.floor(Math.random() * 6)];
+    const f = faroles[Math.floor(Math.random() * N)];
     f.classList.add('blink'); setTimeout(() => f.classList.remove('blink'), 160);
   }, 1400);
 
@@ -111,7 +117,7 @@ window.V = window.V || {};
     lastFocus = document.activeElement; V.modalOpen = true;
     vid.src = cats[i].src; vid.muted = false;
     $('popName').textContent = cats[i].n;
-    $('close').textContent = lit.size === 6 ? 'Ver el final' : 'Seguir prendiendo';
+    $('close').textContent = lit.size === N ? 'Ver el final' : 'Seguir prendiendo';
     pop.classList.add('open'); document.body.classList.add('modal');
     vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
     $('close').focus({ preventScroll: true });
@@ -120,8 +126,8 @@ window.V = window.V || {};
     if (!pop.classList.contains('open')) return;
     vid.pause(); pop.classList.remove('open'); document.body.classList.remove('modal'); V.modalOpen = false;
     V.cool = Date.now() + 700; // que el fósforo no prenda lo que quedó debajo del botón
-    if (lit.size === 6 && !fin.dataset.seen) setTimeout(openFin, 350);
-    else if (lit.size === 5 && !pranked) { pranked = true; setTimeout(prank, 900); }
+    if (lit.size === N && !fin.dataset.seen) setTimeout(openFin, 350);
+    else if (lit.size === N - 1 && !pranked) { pranked = true; setTimeout(prank, 900); }
     else if (lastFocus && lastFocus !== document.body) lastFocus.focus({ preventScroll: true });
   };
 
@@ -195,7 +201,7 @@ window.V = window.V || {};
 
   // La luna-gato: 3 toques o escribir "miau" = coro de maullidos
   const chorus = () => {
-    faroles.forEach((f, i) => { V.meow(cats[i].p * (.9 + Math.random() * .2), i * .12); f.classList.remove('sing'); void f.offsetWidth; f.classList.add('sing'); });
+    faroles.forEach((f, i) => { V.meow(cats[i].p * (.9 + Math.random() * .2), i * .09); f.classList.remove('sing'); void f.offsetWidth; f.classList.add('sing'); });
     V.toast('Coro gatuno de navidad');
   };
   let taps = 0, tapT = 0;

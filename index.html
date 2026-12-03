@@ -10,7 +10,7 @@
 <style>
 /* VOICE: travieso, de barrio, cálido — un regalo entre parceros
    IDEA: el andén la noche del 7 de diciembre: caja de fósforos, faroles de papel… que son gatos
-   PICTURE: seis faroles-gato que miran la llama; un fósforo de verdad que se raspa y se consume
+   PICTURE: diez faroles-gato que miran la llama; un fósforo de verdad que se raspa y se consume
    COLOUR and TYPE: noche ciruela, papel de farol rojo/verde/amarillo/fucsia/azul/naranja, llama dorada; Caprasimo + Nunito
    LAYOUT: título y luna-gato arriba, faroles sobre el andén con la caja a un lado, contador; final a pantalla completa */
 :root{color-scheme:dark;--sky:#2b0e2e;--sky2:#43163f;--walk:#5a3d55;--curb:#7b5a72;--ink:#fff3dc;--soft:#e7c9d6;--flame:#ffd15c;--hot:#ff8a3d}
@@ -33,16 +33,16 @@ header{position:relative;padding:clamp(28px,6vh,64px) max(5vw,16px) 8px;text-ali
 h1{font:400 clamp(32px,6vw,56px)/1.05 Caprasimo,Georgia,serif;margin:0 auto 12px;max-width:16ch;text-wrap:balance}
 .lede{margin:0 auto;max-width:38ch;color:var(--soft);font-size:17px}
 .street{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
-.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,2vw,28px);
-  max-width:1040px;width:100%;margin:0 auto;padding:clamp(24px,6vh,64px) max(4vw,12px) 0}
-.walk{position:relative;z-index:1;height:clamp(84px,15vh,128px);margin-top:-38px;background-color:var(--walk);
+.row{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;--gap:clamp(6px,1.4vw,20px);--cols:10;gap:4px var(--gap);
+  max-width:1320px;width:100%;margin:0 auto;padding:clamp(24px,6vh,64px) max(4vw,12px) 0}
+.walk{position:relative;z-index:1;height:clamp(150px,22vh,190px);margin-top:-38px;background-color:var(--walk);
   background-image:linear-gradient(var(--curb) 0 10px,transparent 10px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.18) 118px 121px)}
-.farol{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;
+.farol{all:unset;flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;
   -webkit-tap-highlight-color:transparent;border-radius:18px;padding:4px 0}
 .farol:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
 .farol svg{width:100%;max-width:170px;height:auto;overflow:visible;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .farol:hover svg{transform:translateY(-4px) rotate(-2deg)}
-.name{font-weight:800;font-size:14px;line-height:1.2;text-align:center;color:var(--soft);min-height:2.4em;position:relative;z-index:3}
+.name{font-weight:800;font-size:13px;line-height:1.2;text-align:center;color:var(--soft);min-height:2.4em;position:relative;z-index:3}
 .halo{position:absolute;left:50%;top:48%;width:220%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,190,80,.45),rgba(255,140,60,.12) 55%,transparent);opacity:0;transition:opacity .6s}
 .paper{transition:filter .5s}
@@ -63,13 +63,13 @@ h1{font:400 clamp(32px,6vw,56px)/1.05 Caprasimo,Georgia,serif;margin:0 auto 12px
 @keyframes nope{20%{transform:translateX(-7px) rotate(-4deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
 @keyframes sing{40%{transform:translateY(-18px) scale(1.04,.96)}}
 /* caja de fósforos */
-.box{all:unset;position:absolute;z-index:4;left:max(4vw,14px);bottom:calc(100% - 26px);width:clamp(96px,11vw,130px);cursor:grab;
+.box{all:unset;position:absolute;z-index:4;left:max(4vw,14px);bottom:16px;width:clamp(96px,10vw,124px);cursor:grab;
   touch-action:none;border-radius:8px;transform:rotate(-6deg)}
 .box:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
 .box svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 .box.rub svg{animation:rub .12s}
 @keyframes rub{50%{transform:translate(2px,1px) rotate(1deg)}}
-.boxtag{position:absolute;left:50%;top:100%;translate:-50% 8px;rotate:6deg;white-space:nowrap;font-size:13px;font-weight:700;color:var(--soft);pointer-events:none}
+.boxtag{position:absolute;left:100%;top:50%;translate:14px -50%;rotate:6deg;white-space:nowrap;font-size:13px;font-weight:700;color:var(--soft);pointer-events:none}
 footer{position:relative;background:var(--walk);padding:0 max(5vw,16px) 28px;text-align:center}
 .count{display:inline-flex;align-items:center;gap:12px;font-weight:700}
 .dots{display:flex;gap:6px}
@@ -138,11 +138,13 @@ body.modal #match{visibility:hidden}
 .drop{position:absolute;top:-30px;z-index:1;width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
   background:radial-gradient(circle at 50% 70%,#fff6c8,var(--flame) 45%,var(--hot));animation:fall linear infinite;opacity:.9}
 @keyframes fall{to{transform:translateY(115vh) rotate(200deg)}}
+@media(max-width:1000px){.row{--cols:5}}
 @media(max-width:600px){
-  .row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px;padding-top:20px}
+  .row{--cols:3;padding-top:20px}
   .walk{margin-top:-30px}
-  .box{bottom:auto;top:14px;left:50%;translate:-50% 0;transform:rotate(-4deg)}
+  .box{left:50%;bottom:14px;translate:-50% 0;transform:rotate(-4deg)}
   .boxtag{display:none}
+  .walk{height:150px}
   .card::before,.card::after{display:none}
   .moon{width:52px}
 }
@@ -167,7 +169,7 @@ body.modal #match{visibility:hidden}
   </button>
   <header>
     <h1 id="title">Feliz día de las velitas, parce</h1>
-    <p class="lede">Saca un fósforo, ráspalo contra la caja y prende los seis faroles. Cada uno trae un gato adentro.</p>
+    <p class="lede">Saca un fósforo, ráspalo contra la caja y prende todos los faroles del andén. Cada uno trae un gato adentro.</p>
   </header>
   <div class="street">
     <div class="row" id="row"></div>
@@ -189,7 +191,7 @@ body.modal #match{visibility:hidden}
     </div>
   </div>
   <footer>
-    <span class="count"><span id="cnt">0 de 6 prendidas</span><span class="dots" id="dots"></span></span>
+    <span class="count"><span id="cnt">0 prendidas</span><span class="dots" id="dots"></span></span>
     <span class="hint" id="hint">Saca un fósforo de la caja, ráspalo y acércalo a un farol.</span>
   </footer>
 </div>
