@@ -43,6 +43,26 @@ window.V = window.V || {};
     o.start(t0); lfo.start(t0); o.stop(t0 + d + .05); lfo.stop(t0 + d + .05);
   };
 
+  // Clic corto de ruleta
+  V.tick = (high = false) => {
+    const a = ctx(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = 'square'; o.frequency.value = high ? 1400 : 950;
+    g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + .05);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + .06);
+  };
+
+  // Campanitas para el resultado de la ruleta
+  V.chime = () => {
+    const a = ctx(); if (!a) return;
+    [1318.5, 1568, 2093].forEach((f, i) => {
+      const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + i * .09;
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .6);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + .62);
+    });
+  };
+
   V.pop = () => {
     const a = ctx(); if (!a) return;
     const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;

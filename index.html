@@ -39,7 +39,7 @@ h1{font:400 clamp(32px,6vw,56px)/1.05 Caprasimo,Georgia,serif;margin:0 auto 12px
 .street{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
 .row{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;--gap:clamp(6px,1.4vw,20px);--cols:10;gap:4px var(--gap);
   max-width:1320px;width:100%;margin:0 auto;padding:clamp(24px,6vh,64px) max(4vw,12px) 0}
-.walk{position:relative;z-index:1;height:clamp(150px,22vh,190px);margin-top:-22px;background-color:var(--walk);
+.walk{position:relative;z-index:1;height:clamp(150px,22vh,190px);margin-top:-26px;background-color:var(--walk);
   background-image:linear-gradient(var(--curb) 0 10px,transparent 10px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.18) 118px 121px)}
 .farol{all:unset;flex:0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;
   -webkit-tap-highlight-color:transparent;border-radius:18px;padding:4px 0}
@@ -142,6 +142,46 @@ body.modal #match{visibility:hidden}
 .drop{position:absolute;top:-30px;z-index:1;width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
   background:radial-gradient(circle at 50% 70%,#fff6c8,var(--flame) 45%,var(--hot));animation:fall linear infinite;opacity:.9}
 @keyframes fall{to{transform:translateY(115vh) rotate(200deg)}}
+/* estrellas fugaces y arbolito */
+#shoot{position:absolute;inset:0 0 45% 0;overflow:hidden;pointer-events:none;z-index:1}
+.meteor{position:absolute;width:130px;height:2px;border-radius:2px;transform-origin:0 50%;
+  background:linear-gradient(90deg,#fff,rgba(255,246,229,.6) 20%,rgba(255,246,229,0));box-shadow:0 0 8px rgba(255,255,255,.6)}
+.meteor::before{content:"";position:absolute;left:-2px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,240,200,.8)}
+.tree{position:absolute;z-index:1;pointer-events:none}
+.tree svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 24px rgba(245,197,66,.18))}
+.tree-d{left:max(3vw,14px);top:72px;width:clamp(110px,13vw,190px)}
+.tree-m{display:none}
+.tstar{transform-box:fill-box;transform-origin:center;animation:starp 2.4s ease-in-out infinite}
+.tb circle{animation:tw2 1.8s ease-in-out infinite}.tb .t1{animation-delay:.6s}.tb .t2{animation-delay:1.2s}
+@keyframes starp{50%{transform:scale(1.15) rotate(8deg);filter:drop-shadow(0 0 8px #ffd15c)}}
+@keyframes tw2{50%{opacity:.35}}
+/* repisa con guirnalda bajo cada farol: las piezas se unen y forman una sola repisa por fila */
+.farol{gap:0}
+.plank{display:block;align-self:stretch;height:16px;margin:-14px calc(var(--gap) / -2) 0;position:relative;z-index:1;
+  background:linear-gradient(#c98a52 0 3px,#9a5c30 3px,#7a4422 70%,#5a3018);box-shadow:0 8px 12px rgba(0,0,0,.35)}
+.deco{display:block;align-self:stretch;position:relative;height:34px;margin:-3px calc(var(--gap) / -2) 0;z-index:2}
+.swag{display:block;width:100%;height:28px}
+.orn{position:absolute;left:50%;top:18px;width:14px;height:15px;translate:-50% 0;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff9aa6,#c8102e 55%,#7d0a1d);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.orn::before{content:"";position:absolute;left:50%;top:-4px;translate:-50% 0;width:6px;height:4px;border-radius:1px;background:#d9b24a}
+.orn.gold{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 55%,#a87a12)}
+/* botón ruleta */
+#spinBtn{all:unset;position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:12;width:64px;height:64px;border-radius:50%;cursor:pointer;
+  box-shadow:0 0 0 4px var(--gold),0 0 0 7px var(--red),0 10px 24px rgba(0,0,0,.45);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+#spinBtn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#spinBtn::after{content:"?";position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff6e5;
+  font:800 14px/24px Nunito,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--gold)}
+#spinBtn:hover{transform:rotate(-8deg) scale(1.08)}
+#spinBtn:focus-visible{outline:3px solid #fff;outline-offset:8px}
+body.landing #spinBtn,body.modal #spinBtn{display:none}
+.slot{position:relative;width:min(84vw,60vh,460px);aspect-ratio:1;border-radius:16px;overflow:hidden;background:#0b2820}
+.slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot img.bump{animation:bump .12s}
+.slot.flash::after{content:"";position:absolute;inset:0;background:#fff;animation:flash .5s forwards;pointer-events:none}
+@keyframes bump{from{transform:scale(1.06)}}
+@keyframes flash{from{opacity:.9}to{opacity:0}}
+.rbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#ruleta .bar{flex-wrap:wrap}
 /* portada */
 body.landing{overflow:hidden}
 #landing{position:fixed;inset:0;z-index:40;overflow:hidden;display:grid;place-items:center;padding:72px 20px 28px;
@@ -162,7 +202,7 @@ body.landing{overflow:hidden}
 #bauble{all:unset;cursor:pointer;position:relative;width:min(62vw,40vh,330px);aspect-ratio:1;border-radius:50%;overflow:hidden;
   box-shadow:0 0 0 7px var(--gold),0 0 0 11px #a4161a,0 20px 60px rgba(0,0,0,.5),0 0 80px 10px rgba(245,197,66,.25)}
 #bauble:focus-visible{outline:3px solid #fff;outline-offset:14px}
-#bauble video{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+#bauble video{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 #bauble::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
   background:radial-gradient(40% 30% at 30% 22%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),radial-gradient(circle,rgba(0,0,0,0) 62%,rgba(0,0,0,.35))}
 #bhint{font-size:13px;color:var(--soft);margin-top:10px}
@@ -177,7 +217,11 @@ body.landing{overflow:hidden}
 @media(max-width:1000px){.row{--cols:5}}
 @media(max-width:600px){
   .row{--cols:3;padding-top:20px}
-  .walk{margin-top:-18px}
+  .walk{margin-top:-22px}
+  .tree-d{display:none}
+  .tree-m{display:block;left:12px;bottom:10px;width:84px}
+  footer{padding-bottom:96px}
+  #spinBtn{width:54px;height:54px}
   .box{left:50%;bottom:14px;translate:-50% 0;transform:rotate(-4deg)}
   .boxtag{display:none}
   .walk{height:150px}
@@ -209,6 +253,8 @@ body.landing{overflow:hidden}
 <div class="scene">
   <svg class="stars" aria-hidden="true" id="stars"></svg>
   <svg class="lights" aria-hidden="true"></svg>
+  <div id="shoot" aria-hidden="true"></div>
+  <div class="tree tree-d" aria-hidden="true"></div>
   <button class="moon" id="moon" aria-label="Luna gato. Tócala tres veces">
     <svg viewBox="0 0 100 100" aria-hidden="true">
       <path d="M16 40 L20 8 L42 24 Z M84 40 L80 8 L58 24 Z" fill="#fff1c9"/>
@@ -226,6 +272,7 @@ body.landing{overflow:hidden}
   <div class="street">
     <div class="row" id="row"></div>
     <div class="walk" aria-hidden="false">
+      <div class="tree tree-m" aria-hidden="true"></div>
       <button class="box" id="box" aria-label="Caja de fósforos">
         <svg viewBox="0 0 130 84" aria-hidden="true">
           <rect x="2" y="10" width="126" height="72" rx="6" fill="#e23d4a"/>
@@ -262,6 +309,14 @@ body.landing{overflow:hidden}
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<button id="spinBtn" aria-label="Ruleta gatuna: ¿qué gato te toca?"><img src="img/lengua.jpg" alt=""></button>
+<div class="pop" id="ruleta" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+  <div class="card">
+    <div class="slot"><img id="rimg" src="img/ruleta1.jpg" alt=""><video id="rvid" playsinline hidden></video></div>
+    <div class="bar"><b id="rtitle">Barajando gatos…</b><div class="rbtns"><button class="btn alt" id="ragain" hidden>Otra vez</button><button class="btn" id="rclose">Cerrar</button></div></div>
+  </div>
+</div>
+
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popName">
   <div class="card">
     <video id="vid" playsinline preload="auto"></video>
@@ -286,6 +341,7 @@ body.landing{overflow:hidden}
 <script src="js/final.js"></script>
 <script src="js/escena.js"></script>
 <script src="js/landing.js"></script>
+<script src="js/ruleta.js"></script>
 <script src="js/fosforo.js"></script>
 </body>
 </html>

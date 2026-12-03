@@ -23,3 +23,8 @@ Para ponerle el nombre a tu amigo, agrega `#Nombre` al final del link.
 - Diseño navideño en toda la página: noche verde pino, andén de ladrillo rojo, dorado e instalación de luces que titilan.
 - Los faroles ya no tienen apodos.
 - Video del gato de la portada recortado, sin franjas negras.
+
+## v5
+- Todos los videos en el mismo formato: cuadrados 720×720, H.264/AAC, 30 fps y volumen parejo.
+- Ruleta gatuna: botón del gato con la lengua afuera en la esquina; baraja fotos y suelta un video (60 % el gato que se ríe, 40 % el otro).
+- Fondo navideño: estrellas fugaces, arbolito con luces y estrella, y los faroles sobre una repisa de madera con guirnalda y esferas.

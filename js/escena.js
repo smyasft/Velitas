@@ -50,7 +50,7 @@ window.V = window.V || {};
  <path class="flame" d="M50 98c5 6 6 10 3 13a4.5 4.5 0 0 1-6 0c-3-3-2-7 3-13z" fill="#ffd15c" stroke="#ff8a3d" stroke-width="1.2"/>
 </svg>`;
 
-  row.innerHTML = cats.map((k, i) => `<button class="farol" data-i="${i}" aria-label="Prender farol ${i + 1}"><span class="halo"></span>${farol(k.c, i)}</button>`).join('');
+  row.innerHTML = cats.map((k, i) => `<button class="farol" data-i="${i}" aria-label="Prender farol ${i + 1}"><span class="halo"></span>${farol(k.c, i)}<span class="plank"></span><span class="deco"><svg class="swag" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 2 Q60 30 122 2" fill="none" stroke="#174f2f" stroke-width="10" stroke-linecap="round"/><path d="M-2 2 Q60 30 122 2" fill="none" stroke="#2f8a4e" stroke-width="6" stroke-dasharray="2 4"/><path d="M-2 4 Q60 26 122 4" fill="none" stroke="#56b46d" stroke-width="2" stroke-dasharray="1 6"/></svg><span class="orn ${i % 2 ? 'gold' : ''}"></span></span></button>`).join('');
   dots.innerHTML = cats.map(() => '<i></i>').join('');
   const faroles = [...row.querySelectorAll('.farol')];
   V.faroles = faroles;
@@ -214,9 +214,41 @@ window.V = window.V || {};
   });
   let typed = '';
   addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (pop.classList.contains('open')) closeCat(); else V.dropMatch && V.dropMatch(); }
+    if (e.key === 'Escape') { if (pop.classList.contains('open')) closeCat(); else if (!V.modalOpen) V.dropMatch && V.dropMatch(); }
     if (e.key.length === 1) { typed = (typed + e.key.toLowerCase()).slice(-4); if (typed === 'miau') chorus(); }
   });
+
+  // Arbolito de navidad (se pinta en cada .tree de la página)
+  const treeSVG = `<svg viewBox="0 0 120 170" aria-hidden="true">
+    <ellipse cx="60" cy="164" rx="40" ry="5" fill="rgba(0,0,0,.3)"/>
+    <rect x="51" y="136" width="18" height="26" rx="3" fill="#6b3b1f"/>
+    <rect x="40" y="150" width="40" height="14" rx="3" fill="#c8102e"/><rect x="58" y="150" width="4" height="14" fill="#f5c542"/>
+    <path d="M60 18 L104 142 H16 Z" fill="#1f7a46"/>
+    <path d="M60 18 L104 142 H60 Z" fill="#17603a"/>
+    <path d="M60 18 L90 96 H30 Z" fill="#2a9156"/><path d="M60 18 L90 96 H60 Z" fill="#22794a"/>
+    <path d="M60 18 L78 60 H42 Z" fill="#36a865"/><path d="M60 18 L78 60 H60 Z" fill="#2b9055"/>
+    <path d="M38 70 Q62 84 84 66 M28 108 Q60 126 94 104" stroke="#f5c542" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <g class="tb">${[[44,90,'#e8243b'],[76,84,'#3a8ee6'],[60,110,'#f5c542'],[34,128,'#3a8ee6'],[86,128,'#e8243b'],[60,52,'#e8243b'],[70,72,'#f5c542'],[50,134,'#f5c542']]
+      .map(([x, y, c], j) => `<circle class="t${j % 3}" cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join('')}</g>
+    <path class="tstar" d="M60 2 l4.7 9.6 10.6 1.5-7.6 7.4 1.8 10.5L60 26l-9.5 5 1.8-10.5-7.6-7.4 10.6-1.5z" fill="#ffd15c" stroke="#fff3c4" stroke-width="1"/>
+  </svg>`;
+  document.querySelectorAll('.tree').forEach(t => t.innerHTML = treeSVG);
+
+  // Estrellas fugaces
+  const sky = $('shoot');
+  const meteor = () => {
+    if (!document.hidden && !document.body.classList.contains('landing')) {
+      const m = document.createElement('i'); m.className = 'meteor';
+      const W = sky.clientWidth, H = sky.clientHeight;
+      const x = W * (.35 + Math.random() * .65), y = H * Math.random() * .45, len = 160 + Math.random() * 220;
+      m.style.left = x + 'px'; m.style.top = y + 'px';
+      sky.appendChild(m);
+      m.animate([{ transform: 'rotate(-28deg) translateX(0)', opacity: 0 }, { opacity: 1, offset: .15 }, { transform: `rotate(-28deg) translateX(${-len * 2.2}px)`, opacity: 0 }],
+        { duration: 900 + Math.random() * 600, easing: 'ease-in' }).onfinish = () => m.remove();
+    }
+    setTimeout(meteor, 1800 + Math.random() * 3200);
+  };
+  if (!reduce) setTimeout(meteor, 1500);
 
   update();
 })();
