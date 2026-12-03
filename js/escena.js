@@ -22,12 +22,6 @@ window.V = window.V || {};
   let lastFocus = null, pranked = false, started = 0;
   V.cats = cats; V.modalOpen = false; V.matchesUsed = 0;
 
-  // Nombre del amigo desde el enlace: ...#Mauro
-  const raw = decodeURIComponent((location.hash || '').slice(1)).replace(/[-_]/g, ' ').trim();
-  const who = raw && raw.length < 30 ? raw : 'parce';
-  $('title').textContent = 'Feliz día de las velitas, ' + who;
-  $('landT').textContent = 'Feliz navidad, ' + who;
-  V.who = who;
 
   const farol = (c, i) => `<svg viewBox="0 0 100 170" aria-hidden="true">
  <defs><radialGradient id="g${i}" cx="50%" cy="72%" r="60%"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="${c}" stop-opacity=".2"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
@@ -167,9 +161,7 @@ window.V = window.V || {};
     fin.dataset.seen = '1'; V.dropMatch && V.dropMatch(true);
     const secs = Math.round((Date.now() - started) / 1000), m = Math.floor(secs / 60), s = secs % 60;
     const t = m ? `${m} min ${s} s` : `${s} segundos`, k = V.matchesUsed;
-    $('finP').textContent = `Feliz navidad, ${who}. Gastaste ${k} ${k === 1 ? 'fósforo' : 'fósforos'} y ${t}, pero valió la pena: aquí está tu árbol.`;
-    // Foto opcional del amigo como estrella del árbol: basta con poner amigo.jpg junto a index.html
-    if (!$('star')) { const im = new Image(); im.id = 'star'; im.alt = who; im.onerror = () => im.remove(); im.src = 'amigo.jpg'; $('tw').appendChild(im); }
+    $('finP').textContent = `Feliz navidad. Gastaste ${k} ${k === 1 ? 'fósforo' : 'fósforos'} y ${t}, pero valió la pena: aquí está tu árbol.`;
     rain(); fin.classList.add('open'); document.body.classList.add('modal');
     V.fxStart($('fx'));
     tree.currentTime = 0; tree.muted = false; $('sound').hidden = true;

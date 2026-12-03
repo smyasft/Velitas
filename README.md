@@ -2,8 +2,6 @@
 
 Regalo navideño del día de las velitas: una portada con un gato dentro de una esfera de navidad y lluvia de gatos, y luego diez faroles-gato. Cada uno que prendes suelta un gato meme, y cuando están todos prendidos aparece el árbol de gatos.
 
-Para ponerle el nombre a tu amigo, agrega `#Nombre` al final del link.
-
 ## v2
 - Fósforo de verdad: se saca de la caja, se raspa y se consume en 15 s.
 - Los gatos siguen la llama con los ojos y parpadean.
@@ -11,7 +9,6 @@ Para ponerle el nombre a tu amigo, agrega `#Nombre` al final del link.
 - Gato saboteador que apaga una vela.
 - Luna-gato: tócala 3 veces o escribe "miau".
 - Fuegos artificiales con forma de cara de gato en el final.
-- Foto opcional: pon `amigo.jpg` junto a `index.html` y queda de estrella en el árbol.
 
 ## v3
 - Videos sin marca de agua (se borraron también las de Kling y Petcube).
@@ -28,3 +25,7 @@ Para ponerle el nombre a tu amigo, agrega `#Nombre` al final del link.
 - Todos los videos en el mismo formato: cuadrados 720×720, H.264/AAC, 30 fps y volumen parejo.
 - Ruleta gatuna: botón del gato con la lengua afuera en la esquina; baraja fotos y suelta un video (60 % el gato que se ríe, 40 % el otro).
 - Fondo navideño: estrellas fugaces, arbolito con luces y estrella, y los faroles sobre una repisa de madera con guirnalda y esferas.
+
+## v6
+- Sin nombre: los títulos son generales para mandarlo a cualquiera.
+- Control de volumen general en la esquina (baja videos y sonidos a la vez), con aviso pequeño al entrar. Recuerda el volumen elegido.
