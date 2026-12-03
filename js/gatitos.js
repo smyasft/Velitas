@@ -11,20 +11,31 @@ window.V = window.V || {};
     { body: '#f3ede2', dark: '#c9bfae', eye: '#3a8ee6' },   // blanco
     { body: '#7a5a43', dark: '#4e3829', eye: '#ffd15c' }    // café
   ];
-  const W = 58, H = 40;
+  const W = 70, H = 56;
+  const ACCESORIOS = ['gorro', 'bufanda', 'cascabel', '', ''];
 
-  // Gato de lado mirando a la derecha; los pies tocan el borde de abajo
-  const catSVG = p => `<svg viewBox="0 0 60 40" width="${W}" height="${H}" aria-hidden="true">
-    <path class="tail" d="M12 24 Q2 20 4 8" stroke="${p.body}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-    <rect x="16" y="28" width="5" height="12" rx="2.5" fill="${p.dark}"/><rect x="36" y="28" width="5" height="12" rx="2.5" fill="${p.dark}"/>
-    <ellipse cx="28" cy="26" rx="18" ry="10" fill="${p.body}"/>
-    <rect x="21" y="29" width="5" height="11" rx="2.5" fill="${p.body}"/><rect x="41" y="29" width="5" height="11" rx="2.5" fill="${p.body}"/>
-    <path d="M39 9 L41 0 L46 7 Z M49 7 L54 0 L55 10 Z" fill="${p.body}"/>
-    <path d="M41 4 L42.5 8 L44.5 7 Z M53 3 L53.5 8 L51.5 7.5 Z" fill="#f3a3b8"/>
-    <circle cx="47" cy="15" r="9.5" fill="${p.body}"/>
-    <ellipse cx="50.5" cy="13.5" rx="2" ry="2.6" fill="${p.eye}"/><ellipse cx="51" cy="13.6" rx=".7" ry="2" fill="#111"/>
-    <path d="M55.5 17.5 l1.5 1 -1.5 1z" fill="#f3a3b8"/>
-    <path d="M53 19 l7 -1 M53 20 l7 1" stroke="${p.dark}" stroke-width=".7"/>
+  // Gatito chibi de lado mirando a la derecha: cabeza grande, ojos con brillo, cachetes rosados.
+  // Las patas, la cola, la cabeza y los ojos se animan con CSS.
+  const catSVG = (p, acc) => `<svg viewBox="0 0 70 56" width="${W}" height="${H}" aria-hidden="true">
+    <path class="tail" d="M17 41 C5 40 3 26 11 22" stroke="${p.body}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    <g class="legB"><rect x="19" y="42" width="6.5" height="13" rx="3.2" fill="${p.dark}"/><rect x="41" y="42" width="6.5" height="13" rx="3.2" fill="${p.dark}"/></g>
+    <ellipse cx="31" cy="41" rx="17" ry="10.5" fill="${p.body}"/>
+    <ellipse cx="33" cy="45" rx="10" ry="5" fill="#fff" opacity=".22"/>
+    <g class="legA"><rect x="25" y="43" width="6.5" height="12.5" rx="3.2" fill="${p.body}"/><rect x="46" y="43" width="6.5" height="12.5" rx="3.2" fill="${p.body}"/></g>
+    ${acc === 'bufanda' ? '<path d="M38 36 q9 5 17 -1 l1 5 q-9 5 -18 1z" fill="#c8102e"/><path d="M41 38 l-3 11 5 0 2-10z" fill="#c8102e"/>' : ''}
+    <g class="head">
+      <path d="M35 21 L36 4 L46 13 Z M53 12 L62 3 L62 20 Z" fill="${p.body}"/>
+      <path d="M37.5 9 L38.5 17 L43 14 Z M60 8 L60 16 L56 13 Z" fill="#f7a8bd"/>
+      <circle cx="48" cy="26" r="15" fill="${p.body}"/>
+      <g class="eyes"><ellipse cx="44" cy="26" rx="3.3" ry="4.3" fill="#1b1b1f"/><ellipse cx="55" cy="26" rx="3.3" ry="4.3" fill="#1b1b1f"/>
+        <circle cx="45.2" cy="24.2" r="1.4" fill="#fff"/><circle cx="56.2" cy="24.2" r="1.4" fill="#fff"/><circle cx="43.3" cy="27.8" r=".6" fill="#fff"/><circle cx="54.3" cy="27.8" r=".6" fill="#fff"/></g>
+      <ellipse cx="40" cy="32" rx="3.4" ry="2" fill="#ff8fab" opacity=".6"/><ellipse cx="59.5" cy="32" rx="3.4" ry="2" fill="#ff8fab" opacity=".6"/>
+      <path d="M48.3 30.5 l2.4 0 -1.2 1.6z" fill="#f47c9a"/>
+      <path d="M46.6 33 q1.4 1.8 2.9 0 q1.5 1.8 2.9 0" stroke="#3a2a2a" stroke-width=".9" fill="none" stroke-linecap="round"/>
+      <path d="M60 30 l8 -1.5 M60 32 l8 1" stroke="${p.dark}" stroke-width=".7"/>
+      ${acc === 'gorro' ? '<path d="M34 16 Q44 -8 63 10 Q50 4 34 16z" fill="#c8102e"/><path d="M33 15 q15 -9 31 -4" stroke="#fff6e5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="64" cy="6" r="3.6" fill="#fff6e5"/>' : ''}
+    </g>
+    ${acc === 'cascabel' ? '<path d="M39 37 q9 4 17 -1" stroke="#c8102e" stroke-width="2.4" fill="none"/><circle cx="48" cy="40" r="2.8" fill="#f5c542"/><path d="M46.6 40.6h2.8" stroke="#a87a12" stroke-width=".7"/>' : ''}
   </svg>`;
 
   // Agrupa los faroles por fila (en celular hay varias filas)
@@ -85,7 +96,8 @@ window.V = window.V || {};
 
     const el = document.createElement('div');
     el.className = 'kitty';
-    el.innerHTML = catSVG(PELAJES[Math.floor(Math.random() * PELAJES.length)]);
+    el.innerHTML = catSVG(PELAJES[Math.floor(Math.random() * PELAJES.length)], ACCESORIOS[Math.floor(Math.random() * ACCESORIOS.length)]);
+    el.style.setProperty('--blink', (Math.random() * 3).toFixed(2) + 's');
     layer.appendChild(el); active++;
     const anim = el.animate(frames, { duration: total, easing: 'linear', fill: 'forwards' });
     anim.onfinish = () => { el.remove(); active--; };

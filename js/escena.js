@@ -67,7 +67,7 @@ window.V = window.V || {};
   const update = () => {
     const n = lit.size; $('cnt').textContent = n + ' de ' + N + ' prendidas';
     [...dots.children].forEach((d, i) => d.classList.toggle('lit', lit.has(i)));
-    $('hint').textContent = n === 0 ? 'Saca un fósforo de la caja, ráspalo y acércalo a un farol.' : n < N ? (N - n === 1 ? 'Te falta 1. ¡La última!' : 'Te faltan ' + (N - n) + '. Los gatos esperan.') : 'Todas prendidas.';
+    $('hint').textContent = n === 0 ? 'Saca un fósforo de la caja, ráspalo y dale clic a un farol.' : n < N ? (N - n === 1 ? 'Te falta 1. ¡La última!' : 'Te faltan ' + (N - n) + '. Los gatos esperan.') : 'Todas prendidas.';
   };
 
   // Ojos que siguen la llama (o el puntero)
@@ -207,22 +207,6 @@ window.V = window.V || {};
     if (e.key === 'Escape') { if (pop.classList.contains('open')) closeCat(); else if (!V.modalOpen) V.dropMatch && V.dropMatch(); }
     if (e.key.length === 1) { typed = (typed + e.key.toLowerCase()).slice(-4); if (typed === 'miau') chorus(); }
   });
-
-  // Arbolito de navidad (se pinta en cada .tree de la página)
-  const treeSVG = `<svg viewBox="0 0 120 170" aria-hidden="true">
-    <ellipse cx="60" cy="164" rx="40" ry="5" fill="rgba(0,0,0,.3)"/>
-    <rect x="51" y="136" width="18" height="26" rx="3" fill="#6b3b1f"/>
-    <rect x="40" y="150" width="40" height="14" rx="3" fill="#c8102e"/><rect x="58" y="150" width="4" height="14" fill="#f5c542"/>
-    <path d="M60 18 L104 142 H16 Z" fill="#1f7a46"/>
-    <path d="M60 18 L104 142 H60 Z" fill="#17603a"/>
-    <path d="M60 18 L90 96 H30 Z" fill="#2a9156"/><path d="M60 18 L90 96 H60 Z" fill="#22794a"/>
-    <path d="M60 18 L78 60 H42 Z" fill="#36a865"/><path d="M60 18 L78 60 H60 Z" fill="#2b9055"/>
-    <path d="M38 70 Q62 84 84 66 M28 108 Q60 126 94 104" stroke="#f5c542" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <g class="tb">${[[44,90,'#e8243b'],[76,84,'#3a8ee6'],[60,110,'#f5c542'],[34,128,'#3a8ee6'],[86,128,'#e8243b'],[60,52,'#e8243b'],[70,72,'#f5c542'],[50,134,'#f5c542']]
-      .map(([x, y, c], j) => `<circle class="t${j % 3}" cx="${x}" cy="${y}" r="5" fill="${c}"/>`).join('')}</g>
-    <path class="tstar" d="M60 2 l4.7 9.6 10.6 1.5-7.6 7.4 1.8 10.5L60 26l-9.5 5 1.8-10.5-7.6-7.4 10.6-1.5z" fill="#ffd15c" stroke="#fff3c4" stroke-width="1"/>
-  </svg>`;
-  document.querySelectorAll('.tree').forEach(t => t.innerHTML = treeSVG);
 
   // Estrellas fugaces
   const sky = $('shoot');

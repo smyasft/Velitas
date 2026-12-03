@@ -47,3 +47,9 @@ Regalo navideño del día de las velitas: una portada con un gato dentro de una 
 - Quitada la línea blanca del borde de los faroles.
 - Gatitos de colores que aparecen cada tanto y cruzan saltando de farol en farol (a veces maúllan).
 - El fósforo se sigue consumiendo mientras ves el video.
+
+## v11
+- Gatitos tiernos y animados: cabeza grande, ojos con brillo, cachetes, patitas que caminan, parpadeo, colita; algunos con gorro, bufanda o cascabel.
+- Árbol grande detrás de los faroles: luces en secuencia, esferas que se mecen, estrella con rayos y regalos. Al tocarlo cambia el modo de las luces.
+- Ventana con cortinas y nieve cayendo, la luna adentro, y de vez en cuando pasa la sombra de Papá Noel en su trineo o de un gato ladrón de regalos.
+- Chimenea con fuego bajo la repisa.
