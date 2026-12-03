@@ -1,6 +1,6 @@
 # Velitas con gatos
 
-Regalo del día de las velitas: diez faroles-gato. Cada uno que prendes suelta un gato meme, y cuando están todos prendidos aparece el árbol de gatos.
+Regalo navideño del día de las velitas: una portada con un gato dentro de una esfera de navidad y lluvia de gatos, y luego diez faroles-gato. Cada uno que prendes suelta un gato meme, y cuando están todos prendidos aparece el árbol de gatos.
 
 Para ponerle el nombre a tu amigo, agrega `#Nombre` al final del link.
 
@@ -17,3 +17,9 @@ Para ponerle el nombre a tu amigo, agrega `#Nombre` al final del link.
 - Videos sin marca de agua (se borraron también las de Kling y Petcube).
 - Ahora son 10 faroles-gato; la página se adapta sola a cualquier cantidad de gatos.
 - La caja de fósforos ya no tapa ningún farol.
+
+## v4
+- Portada navideña: el gato dentro de una esfera que cuelga, con lluvia de fotos de gatos detrás.
+- Diseño navideño en toda la página: noche verde pino, andén de ladrillo rojo, dorado e instalación de luces que titilan.
+- Los faroles ya no tienen apodos.
+- Video del gato de la portada recortado, sin franjas negras.

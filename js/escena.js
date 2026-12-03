@@ -1,18 +1,18 @@
 // La escena: faroles-gato, ojos que siguen la llama, videos, el gato saboteador, la luna y el final.
 window.V = window.V || {};
 (() => {
-  // Para cambiar nombres o colores, edita esta lista. La página se adapta a cualquier cantidad de gatos.
+  // Para cambiar colores o videos, edita esta lista. La página se adapta a cualquier cantidad de gatos.
   const cats = [
-    { n: 'Bebé dramático', c: '#e23d4a', src: 'gato1.mp4', p: 1.4 },
-    { n: 'Blep', c: '#1e9e6a', src: 'gato2.mp4', p: 1.25 },
-    { n: 'El vigilante', c: '#f2b01e', src: 'gato3.mp4', p: .75 },
-    { n: 'El que se acerca mucho', c: '#e0457b', src: 'gato4.mp4', p: .85 },
-    { n: 'La princesa', c: '#2f86d6', src: 'gato5.mp4', p: 1.5 },
-    { n: 'El del Nokia', c: '#f26b2e', src: 'gato6.mp4', p: 1.0 },
-    { n: 'El que no comparte', c: '#7b4bd6', src: 'gato7.mp4', p: .9 },
-    { n: 'El gritón', c: '#129c9c', src: 'gato8.mp4', p: 1.15 },
-    { n: 'El sospechoso', c: '#7cb342', src: 'gato9.mp4', p: .8 },
-    { n: 'El bailarín', c: '#c2185b', src: 'gato10.mp4', p: 1.1 }
+    { c: '#e23d4a', src: 'gato1.mp4', p: 1.4 },
+    { c: '#1e9e6a', src: 'gato2.mp4', p: 1.25 },
+    { c: '#f2b01e', src: 'gato3.mp4', p: .75 },
+    { c: '#e0457b', src: 'gato4.mp4', p: .85 },
+    { c: '#2f86d6', src: 'gato5.mp4', p: 1.5 },
+    { c: '#f26b2e', src: 'gato6.mp4', p: 1.0 },
+    { c: '#7b4bd6', src: 'gato7.mp4', p: .9 },
+    { c: '#129c9c', src: 'gato8.mp4', p: 1.15 },
+    { c: '#7cb342', src: 'gato9.mp4', p: .8 },
+    { c: '#c2185b', src: 'gato10.mp4', p: 1.1 }
   ];
   const N = cats.length;
   const $ = id => document.getElementById(id);
@@ -26,6 +26,8 @@ window.V = window.V || {};
   const raw = decodeURIComponent((location.hash || '').slice(1)).replace(/[-_]/g, ' ').trim();
   const who = raw && raw.length < 30 ? raw : 'parce';
   $('title').textContent = 'Feliz día de las velitas, ' + who;
+  $('landT').textContent = 'Feliz navidad, ' + who;
+  V.who = who;
 
   const farol = (c, i) => `<svg viewBox="0 0 100 170" aria-hidden="true">
  <defs><radialGradient id="g${i}" cx="50%" cy="72%" r="60%"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="${c}" stop-opacity=".2"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
@@ -48,7 +50,7 @@ window.V = window.V || {};
  <path class="flame" d="M50 98c5 6 6 10 3 13a4.5 4.5 0 0 1-6 0c-3-3-2-7 3-13z" fill="#ffd15c" stroke="#ff8a3d" stroke-width="1.2"/>
 </svg>`;
 
-  row.innerHTML = cats.map((k, i) => `<button class="farol" data-i="${i}" aria-label="Prender farol: ${k.n}"><span class="halo"></span>${farol(k.c, i)}<span class="name">${k.n}</span></button>`).join('');
+  row.innerHTML = cats.map((k, i) => `<button class="farol" data-i="${i}" aria-label="Prender farol ${i + 1}"><span class="halo"></span>${farol(k.c, i)}</button>`).join('');
   dots.innerHTML = cats.map(() => '<i></i>').join('');
   const faroles = [...row.querySelectorAll('.farol')];
   V.faroles = faroles;
@@ -102,21 +104,21 @@ window.V = window.V || {};
     if (lit.has(i) || V.modalOpen) return false;
     if (!started) started = Date.now();
     lit.add(i); const b = faroles[i]; b.classList.add('on'); b.dataset.t = Date.now();
-    b.setAttribute('aria-label', 'Ver otra vez: ' + cats[i].n);
+    b.setAttribute('aria-label', 'Ver otra vez el gato ' + (i + 1));
     V.meow(cats[i].p); update();
     setTimeout(() => openCat(i), reduce ? 0 : 650);
     return true;
   };
   const unlight = i => {
     lit.delete(i); const b = faroles[i]; b.classList.remove('on');
-    b.setAttribute('aria-label', 'Prender farol: ' + cats[i].n); update();
+    b.setAttribute('aria-label', 'Prender farol ' + (i + 1)); update();
   };
 
   // Video del gato
   const openCat = i => {
     lastFocus = document.activeElement; V.modalOpen = true;
     vid.src = cats[i].src; vid.muted = false;
-    $('popName').textContent = cats[i].n;
+    $('popName').textContent = 'Gato ' + (i + 1) + ' de ' + N;
     $('close').textContent = lit.size === N ? 'Ver el final' : 'Seguir prendiendo';
     pop.classList.add('open'); document.body.classList.add('modal');
     vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
@@ -138,7 +140,7 @@ window.V = window.V || {};
     const paw = $('paw'), y = r.top + r.height * .55, tx = r.left + r.width * .55;
     paw.style.top = (y - 40) + 'px'; paw.hidden = false;
     const from = innerWidth + 40, dist = tx - from;
-    const swat = () => { unlight(i); V.fizz(); V.meow(.7); V.toast(cats[i].n + ' se coló y te apagó una. Gato tenía que ser.'); };
+    const swat = () => { unlight(i); V.fizz(); V.meow(.7); V.toast('Un gato se coló y te apagó una. Gato tenía que ser.'); };
     if (reduce) { swat(); paw.hidden = true; return; }
     V.meow(.6);
     const a = paw.animate([
@@ -195,7 +197,7 @@ window.V = window.V || {};
   $('again').addEventListener('click', () => {
     tree.pause(); V.fxStop(); fin.classList.remove('open'); document.body.classList.remove('modal'); delete fin.dataset.seen;
     lit.clear(); pranked = false; started = 0; V.matchesUsed = 0;
-    faroles.forEach((b, i) => { b.classList.remove('on'); b.setAttribute('aria-label', 'Prender farol: ' + cats[i].n); });
+    faroles.forEach((b, i) => { b.classList.remove('on'); b.setAttribute('aria-label', 'Prender farol ' + (i + 1)); });
     update(); $('box').focus({ preventScroll: true });
   });
 
