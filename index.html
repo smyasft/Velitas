@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velitas con gatos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: travieso, de barrio, cálido — un regalo entre parceros
+   IDEA: el andén la noche del 7 de diciembre, con faroles de papel… que son gatos
+   PICTURE: seis faroles con orejas de gato; al prenderlos brillan los ojos y sale un gato meme
+   COLOUR and TYPE: noche ciruela, papel de farol en rojo/verde/fucsia/amarillo, llama dorada; Caprasimo + Nunito
+   LAYOUT: título arriba, fila de faroles sobre el andén, contador; final a pantalla completa con el árbol */
+:root{color-scheme:dark;--sky:#2b0e2e;--sky2:#43163f;--walk:#5a3d55;--curb:#7b5a72;--ink:#fff3dc;--soft:#e7c9d6;--flame:#ffd15c;--hot:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.scene{min-height:100%;display:grid;grid-template-rows:auto auto 1fr;position:relative;
+  background:radial-gradient(120% 70% at 50% 0%,var(--sky2),var(--sky) 60%)}
+.stars{position:absolute;inset:0 0 40% 0;pointer-events:none;opacity:.8}
+header{position:relative;padding:clamp(28px,6vh,64px) max(5vw,16px) 8px;text-align:center}
+h1{font:400 clamp(32px,6vw,56px)/1.05 Caprasimo,Georgia,serif;margin:0 0 12px;text-wrap:balance}
+.lede{margin:0 auto;max-width:34ch;color:var(--soft);font-size:17px}
+.street{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.row{position:relative;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,2vw,28px);
+  max-width:1040px;width:100%;margin:0 auto;padding:clamp(24px,6vh,64px) max(4vw,12px) 0}
+.walk{height:clamp(70px,14vh,120px);background:linear-gradient(var(--curb) 0 10px,var(--walk) 10px);
+  margin-top:-38px;position:relative;z-index:1;
+  background-image:linear-gradient(var(--curb) 0 10px,transparent 10px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.18) 118px 121px)}
+.walk{background-color:var(--walk)}
+.farol{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;
+  -webkit-tap-highlight-color:transparent;border-radius:18px;padding:4px 0}
+.farol:focus-visible{outline:3px solid var(--flame);outline-offset:4px}
+.farol svg{width:100%;max-width:170px;height:auto;overflow:visible;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.farol:hover svg{transform:translateY(-4px) rotate(-2deg)}
+.farol:active svg{transform:scale(.96)}
+.name{font-weight:800;font-size:14px;line-height:1.2;text-align:center;color:var(--soft);min-height:2.4em;position:relative;z-index:3}
+.halo{position:absolute;left:50%;top:48%;width:220%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,190,80,.45),rgba(255,140,60,.12) 55%,transparent);opacity:0;transition:opacity .6s}
+.paper{transition:filter .5s}
+.eye{fill:#241024;transition:fill .4s}
+.flame{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.glow{opacity:0;transition:opacity .5s}
+.on .halo{opacity:1}
+.on .paper{filter:brightness(1.25) saturate(1.1)}
+.on .eye{fill:#ffe07a}
+.on .glow{opacity:1}
+.on .flame{transform:scale(1);animation:flick 1.6s ease-in-out infinite .35s}
+.on .name{color:var(--ink)}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.92,1.08) rotate(-3deg)}60%{transform:scale(1.05,.95) rotate(2deg)}}
+footer{position:relative;background:var(--walk);padding:0 max(5vw,16px) 28px;text-align:center}
+.count{display:inline-flex;align-items:center;gap:12px;font-weight:700}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#3a2236;box-shadow:inset 0 0 0 2px #8d6a85;transition:background .3s,box-shadow .3s}
+.dots i.lit{background:var(--flame);box-shadow:0 0 10px var(--hot)}
+.hint{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+/* video del gato */
+.pop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(20,5,22,.72);
+  backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+.pop.open{opacity:1;pointer-events:auto}
+.card{background:#fff3dc;color:#2b0e2e;border-radius:28px 28px 22px 22px;padding:14px 14px 16px;max-width:min(92vw,560px);
+  position:relative;transform:translateY(30px) scale(.9) rotate(-2deg);transition:transform .45s cubic-bezier(.3,1.5,.5,1);
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pop.open .card{transform:none}
+.card::before,.card::after{content:"";position:absolute;top:-26px;width:0;height:0;border:22px solid transparent;border-bottom:30px solid #fff3dc;border-top:0}
+.card::before{left:34px;rotate:-12deg}.card::after{right:34px;rotate:12deg}
+.card video{display:block;width:100%;max-height:68vh;border-radius:16px;background:#000;object-fit:contain}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:0 4px}
+.bar b{font:400 22px/1.1 Caprasimo,serif}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#2b0e2e;color:#fff3dc;font-weight:800;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* final */
+.fin{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 40%,#5b1a4c,#2b0e2e 70%);opacity:0;pointer-events:none;transition:opacity .8s}
+.fin.open{opacity:1;pointer-events:auto}
+.fin .wrap{position:relative;z-index:2;text-align:center;max-width:560px;width:100%}
+.fin h2{font:400 clamp(34px,7vw,60px)/1.02 Caprasimo,serif;margin:0 0 6px;text-wrap:balance}
+.fin p{margin:0 0 16px;color:var(--soft)}
+.fin video{width:min(100%,58vh);aspect-ratio:1;border-radius:50% 50% 24px 24px;object-fit:cover;background:#fff;
+  box-shadow:0 0 0 8px #fff3dc,0 0 60px 20px rgba(255,190,80,.35);transform:scale(.6);transition:transform 1s cubic-bezier(.2,1.4,.4,1) .2s}
+.fin.open video{transform:none}
+.fin .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.fin .btn{background:var(--flame);color:#2b0e2e}
+.fin .btn.alt{background:transparent;color:var(--ink)}
+.drop{position:absolute;top:-30px;width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(circle at 50% 70%,#fff6c8,var(--flame) 45%,var(--hot));animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translateY(115vh) rotate(200deg)}}
+@media(max-width:600px){
+  .row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px;padding-top:20px}
+  .walk{margin-top:-30px}
+  .card::before,.card::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition-duration:.01s!important;animation:none!important}
+  .drop{display:none}
+}
+</style>
+</head>
+<body>
+<div class="scene">
+  <svg class="stars" aria-hidden="true" id="stars"></svg>
+  <header>
+    <h1 id="title">Feliz día de las velitas, parce</h1>
+    <p class="lede">Prende las seis velitas del andén. Ojo: cada farol tiene un gato adentro.</p>
+  </header>
+  <div class="street">
+    <div class="row" id="row"></div>
+    <div class="walk" aria-hidden="true"></div>
+  </div>
+  <footer>
+    <span class="count"><span id="cnt">0 de 6 prendidas</span><span class="dots" id="dots"></span></span>
+    <span class="hint" id="hint">Toca un farol para prenderlo. Sube el volumen.</span>
+  </footer>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popName">
+  <div class="card">
+    <video id="vid" playsinline preload="auto"></video>
+    <div class="bar"><b id="popName">Gato</b><button class="btn" id="close">Seguir prendiendo</button></div>
+  </div>
+</div>
+
+<div class="fin" id="fin" role="dialog" aria-modal="true" aria-labelledby="finT">
+  <div class="wrap">
+    <h2 id="finT">¡Prendiste todas!</h2>
+    <p id="finP">Feliz navidad. Aquí está tu árbol, como lo merecías.</p>
+    <video id="tree" src="arbol.mp4" playsinline loop preload="auto"></video>
+    <div class="acts">
+      <button class="btn" id="sound">Ponerle volumen</button>
+      <button class="btn alt" id="again">Apagar y empezar otra vez</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const cats=[
+  {n:'El que te juzga',c:'#e23d4a',src:'gato1.mp4'},
+  {n:'Bebé dramático',c:'#1e9e6a',src:'gato2.mp4'},
+  {n:'El que se acerca mucho',c:'#f2b01e',src:'gato3.mp4'},
+  {n:'Blep',c:'#e0457b',src:'gato4.mp4'},
+  {n:'El vigilante',c:'#2f86d6',src:'gato5.mp4'},
+  {n:'El maestro de obra',c:'#f26b2e',src:'gato6.mp4'}
+];
+const $=id=>document.getElementById(id);
+const row=$('row'),dots=$('dots'),pop=$('pop'),vid=$('vid'),fin=$('fin'),tree=$('tree');
+const lit=new Set();let current=-1,lastFocus=null;
+
+// nombre del amigo desde el enlace: ...#Mauro
+const raw=decodeURIComponent((location.hash||'').slice(1)).replace(/[-_]/g,' ').trim();
+const who=raw&&raw.length<30?raw:'parce';
+$('title').textContent='Feliz día de las velitas, '+who;
+$('finP').textContent='Feliz navidad, '+who+'. Aquí está tu árbol, como lo merecías.';
+
+const farol=(c,i)=>`<svg viewBox="0 0 100 170" aria-hidden="true">
+ <defs><radialGradient id="g${i}" cx="50%" cy="72%" r="60%"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="${c}" stop-opacity=".2"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="50" cy="160" rx="38" ry="7" fill="rgba(0,0,0,.35)"/>
+ <g class="paper">
+  <path d="M20 40 L26 6 L44 30 Z M80 40 L74 6 L56 30 Z" fill="${c}"/>
+  <path d="M26 14 L29 30 L37 30 Z M74 14 L71 30 L63 30 Z" fill="rgba(0,0,0,.18)"/>
+  <rect x="14" y="26" width="72" height="128" rx="18" fill="${c}"/>
+  <path d="M30 30v120M50 28v124M70 30v120" stroke="rgba(0,0,0,.13)" stroke-width="2"/>
+  <rect x="14" y="26" width="72" height="128" rx="18" fill="url(#g${i})" class="glow"/>
+  <rect x="14" y="26" width="10" height="128" rx="5" fill="rgba(255,255,255,.18)"/>
+ </g>
+ <ellipse class="eye" cx="37" cy="66" rx="8" ry="10"/><ellipse class="eye" cx="63" cy="66" rx="8" ry="10"/>
+ <ellipse cx="37" cy="66" rx="2" ry="7" fill="#241024"/><ellipse cx="63" cy="66" rx="2" ry="7" fill="#241024"/>
+ <path d="M46 80h8l-4 5z" fill="#241024"/>
+ <path d="M8 80l22 3M8 88l22-1M92 80l-22 3M92 88l-22-1" stroke="#241024" stroke-width="1.6" stroke-linecap="round"/>
+ <rect x="34" y="96" width="32" height="46" rx="12" fill="#241024"/>
+ <rect x="43" y="116" width="14" height="24" rx="3" fill="#fff3dc"/>
+ <path d="M50 116v-4" stroke="#241024" stroke-width="1.5"/>
+ <path class="flame" d="M50 98c5 6 6 10 3 13a4.5 4.5 0 0 1-6 0c-3-3-2-7 3-13z" fill="#ffd15c" stroke="#ff8a3d" stroke-width="1.2"/>
+</svg>`;
+
+row.innerHTML=cats.map((k,i)=>`<button class="farol" data-i="${i}" aria-label="Prender farol: ${k.n}"><span class="halo"></span>${farol(k.c,i)}<span class="name">${k.n}</span></button>`).join('');
+dots.innerHTML=cats.map(()=>'<i></i>').join('');
+
+// estrellas
+const st=$('stars');
+const drawStars=()=>{const W=st.clientWidth,H=st.clientHeight;let s='';for(let i=0;i<70;i++){const x=Math.random()*W,y=Math.random()*H,r=Math.random()*1.3+.3;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff3dc" opacity="${(Math.random()*.6+.2).toFixed(2)}"/>`}st.innerHTML=s};
+const starObs=new ResizeObserver(drawStars);starObs.observe(st);
+
+// sonido de fósforo
+let ac=null;
+const strike=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const d=.28,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<a.length;i++){const t=i/a.length;a[i]=(Math.random()*2-1)*Math.pow(1-t,2)*(t<.15?t/.15:1)}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=2400;f.Q.value=.8;g.gain.value=.5;
+  s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start()}catch(e){}};
+
+const update=()=>{
+  const n=lit.size;$('cnt').textContent=n+' de 6 prendidas';
+  [...dots.children].forEach((d,i)=>d.classList.toggle('lit',lit.has(i)));
+  $('hint').textContent=n===0?'Toca un farol para prenderlo. Sube el volumen.':n<6?'Te faltan '+(6-n)+'. Los gatos esperan.':'Todas prendidas.';
+};
+
+const openCat=i=>{
+  current=i;lastFocus=document.activeElement;
+  vid.src=cats[i].src;vid.currentTime=0;vid.muted=false;
+  $('popName').textContent=cats[i].n;
+  $('close').textContent=lit.size===6?'Ver el final':'Seguir prendiendo';
+  pop.classList.add('open');
+  vid.play().catch(()=>{vid.muted=true;vid.play().catch(()=>{})});
+  $('close').focus({preventScroll:true});
+};
+const closeCat=()=>{
+  if(!pop.classList.contains('open'))return;
+  vid.pause();pop.classList.remove('open');
+  if(lit.size===6&&!fin.dataset.seen){setTimeout(openFin,350)}else if(lastFocus)lastFocus.focus({preventScroll:true});
+};
+
+const rain=()=>{fin.querySelectorAll('.drop').forEach(e=>e.remove());
+  for(let i=0;i<26;i++){const d=document.createElement('span');d.className='drop';d.style.left=Math.random()*100+'%';
+    d.style.animationDuration=(4+Math.random()*5)+'s';d.style.animationDelay=(-Math.random()*8)+'s';d.style.scale=(.6+Math.random()*.9).toFixed(2);fin.appendChild(d)}};
+const openFin=()=>{
+  fin.dataset.seen='1';rain();fin.classList.add('open');
+  tree.currentTime=0;tree.muted=false;$('sound').hidden=true;
+  tree.play().catch(()=>{tree.muted=true;$('sound').hidden=false;tree.play().catch(()=>{})});
+  $('again').focus({preventScroll:true});
+};
+
+row.addEventListener('click',e=>{
+  const b=e.target.closest('.farol');if(!b)return;
+  const i=+b.dataset.i;
+  if(!lit.has(i)){lit.add(i);b.classList.add('on');b.setAttribute('aria-label','Ver otra vez: '+cats[i].n);strike();update();
+    setTimeout(()=>openCat(i),matchMedia('(prefers-reduced-motion: reduce)').matches?0:550)}
+  else openCat(i);
+});
+$('close').addEventListener('click',closeCat);
+vid.addEventListener('ended',()=>setTimeout(closeCat,500));
+pop.addEventListener('click',e=>{if(e.target===pop)closeCat()});
+$('sound').addEventListener('click',()=>{tree.muted=false;tree.play().catch(()=>{});$('sound').hidden=true});
+$('again').addEventListener('click',()=>{
+  tree.pause();fin.classList.remove('open');delete fin.dataset.seen;lit.clear();
+  row.querySelectorAll('.farol').forEach((b,i)=>{b.classList.remove('on');b.setAttribute('aria-label','Prender farol: '+cats[i].n)});
+  update();row.querySelector('.farol').focus({preventScroll:true});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(pop.classList.contains('open'))closeCat()}});
+update();
+}
+</script>
+</body>
+</html>
